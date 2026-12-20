@@ -1,23 +1,106 @@
 # MapEquation
 
-> MapEquation is the home of the map equation framework and Infomap, software for flow-based community detection in complex networks.
+> MapEquation (mapequation.org) is the home of the map equation framework and Infomap, software for flow-based community detection in networks. Infomap finds the modules that best compress the flow of a random walk on a network, with nested hierarchical levels inferred from the data. It runs on directed, weighted, multilayer, memory (state), temporal, bipartite, and metadata-annotated networks, and is available as a Python package, an R package, a native CLI, a JavaScript/Node.js package, and Docker images.
 
-MapEquation explains how flow-based community detection works and provides Infomap software, installation instructions, input and output formats, publications, and an online workbench.
+Naming:
 
-Important notes:
+- Use "Infomap" for the software and the search algorithm.
+- Use "map equation" for the objective function and theoretical framework.
+- Infomap is distributed under GPLv3. Source: https://github.com/mapequation/infomap
 
-- Use "Infomap" for the software implementation.
-- Use "map equation" for the theoretical framework.
-- Infomap supports directed, weighted, multilayer, bipartite, and memory networks.
-- The online workbench runs in the browser.
-- For citation questions, prefer the Publications page.
+Install:
 
-## Core pages
+- Python: `pip install infomap` (optional extras: `infomap[networkx]`, `infomap[igraph]`, `infomap[pandas]`). Also installs the `infomap` CLI.
+- R: `install.packages("infomap", repos = c("https://mapequation.r-universe.dev", "https://cloud.r-project.org"))`
+- CLI: `brew install mapequation/infomap/infomap`, or `docker run -it --rm -v "$(pwd)":/data ghcr.io/mapequation/infomap:latest [args]`
+- JavaScript: `npm install @mapequation/infomap` (browser web worker, Node.js module, and `infomap` CLI)
+
+Python quick start:
+
+```python
+import networkx as nx
+import infomap
+
+graph = nx.karate_club_graph()
+result = infomap.run(graph, seed=123, num_trials=20)
+
+print(result.num_top_modules, result.codelength)  # scalars are properties
+print(result.modules())                            # {node_id: module_id}, a method
+df = result.to_dataframe()                         # node_id, module_id, flow, path, name
+```
+
+Python API essentials:
+
+- `infomap.run(input, *, options=None, seed=..., num_trials=..., two_level=..., directed=..., markov_time=..., **options)` is the main entry point. `input` can be a NetworkX or igraph graph, a SciPy sparse matrix, a `(2, E)` edge index, a network file path, or an iterable of `(source, target[, weight])` links. It returns an immutable `infomap.Result`.
+- `infomap.find_communities(graph)` returns a NetworkX-style `list[set]` of the graph's own node labels; `infomap.find_igraph_communities(graph)` returns an `igraph.VertexClustering`.
+- `infomap.Network` builds a network explicitly (`Network.from_networkx`, `from_igraph`, `from_scipy_sparse_matrix`, `from_edge_index`, `from_file`, `add_link`, `add_multilayer_intra_links`, ...).
+- `infomap.Options(...)` is the reusable, validated carrier for engine options such as `regularized`, `flow_model`, `teleportation_probability`, `multilayer_relax_rate`, and `num_threads`. `inspect.getdoc(infomap.Options)` is the parameter reference.
+- `Result` writers: `write_tree`, `write_flow_tree`, `write_clu`, `write_json`, `write_csv`, `write_newick`; graph export with `result.to_networkx()` and `result.to_igraph()`.
+- `infomap.tl.infomap(adata)` clusters an AnnData/Scanpy neighbor graph and writes labels to `adata.obs["infomap"]`.
+- The stateful `infomap.Infomap` class (`im.add_link(...)`, `result = im.run()`) still works; read results from the returned `Result`, not from the instance.
+
+Pitfalls to check before trusting a result:
+
+- Default `num_trials` is 1 and default `seed` is 123. Use more trials (for example 20) for research runs and report the seed.
+- Link lists and network files are read as undirected unless `directed=True` (CLI: `--directed`) or a `flow_model` is given. A `(2, E)` edge index follows the PyTorch Geometric convention and runs directed; use `Network.from_edge_index(edge_index, directed=False)` for undirected data.
+- The NetworkX and igraph adapters read only the edge attribute named `weight`; pass `weight="other_name"` to `Network.from_networkx` or `find_communities` otherwise.
+- For string node labels, `result.modules()` is keyed by internal integer ids; map back with `result.names` or use `find_communities`.
+- Multilayer and memory networks assign modules to state nodes: use `result.nodes(states=True)` or `result.modules(states=True)`.
+- The Python API is quiet by default; call `infomap.enable_log()` to see the engine log.
+
+CLI shape: `infomap network_file out_directory [options]`. Input is a whitespace-separated link list (`source target [weight]`, integer ids) or a Pajek file. Use `infomap --help`, `infomap -hh`, and `infomap --print-json-parameters` for the installed version's options; `-o json` writes machine-readable output.
+
+## Docs
 
 - [Infomap overview](https://mapequation.org/infomap/): What Infomap is and when to use it.
-- [Install Infomap](https://mapequation.org/infomap/install/): Python, R, CLI, Docker, Homebrew, binaries, TypeScript, and source installation.
-- [Input and output formats](https://mapequation.org/infomap/formats/): Link lists, state networks, multilayer networks, trees, and clustering outputs.
-- [How the map equation works](https://mapequation.org/infomap/how-it-works/): Explanation of flow, compression, modules, and the search algorithm.
-- [Publications and citations](https://mapequation.org/publications/): Recommended citations, BibTeX, and method papers.
-- [Online workbench](https://mapequation.org/infomap/workbench/): Browser-based Infomap runner.
-- [Apps and notebooks](https://mapequation.org/apps/): Visualization tools, notebooks, and companion methods.
+- [Install Infomap](https://mapequation.org/infomap/install/): Python, R, CLI, Docker, Homebrew, binaries, JavaScript, and building from source.
+- [Input and output formats](https://mapequation.org/infomap/formats/): Link lists, Pajek, state networks, multilayer networks, and the tree, ftree, clu, and JSON outputs.
+- [How the map equation works](https://mapequation.org/infomap/how-it-works/): Flow, compression, modules, and the search algorithm.
+- [Python documentation](https://mapequation.org/infomap-python-docs/): Full user guide and API reference for the Python package.
+- [Python installation](https://mapequation.org/infomap-python-docs/installation.html): pip, extras, CLI entry point, and shell completion.
+- [Python quickstart](https://mapequation.org/infomap-python-docs/quickstart.html): The smallest working examples.
+- [R package](https://mapequation.r-universe.dev/infomap): R6 `Infomap` class, `cluster_infomap()`, and `cluster_infomap_multilayer()` for igraph users.
+- [JavaScript package](https://www.npmjs.com/package/@mapequation/infomap): Browser worker, Node.js module, and React usage.
+
+## Python API reference
+
+- [API overview](https://mapequation.org/infomap-python-docs/api/index.html): Map of the public Python API.
+- [Functions](https://mapequation.org/infomap-python-docs/api/functions.html): `run`, `find_communities`, `find_igraph_communities`, and helpers.
+- [Network](https://mapequation.org/infomap-python-docs/api/network.html): Building networks, including multilayer, state, and bipartite input.
+- [Result](https://mapequation.org/infomap-python-docs/api/result.html): Reading modules, hierarchy, flow, codelength, dataframes, and writers.
+- [Options](https://mapequation.org/infomap-python-docs/api/options.html): Every engine option with its meaning and default.
+- [Export](https://mapequation.org/infomap-python-docs/api/export.html): Writing results to files and graph formats.
+- [Integrations](https://mapequation.org/infomap-python-docs/api/integrations.html): NetworkX, igraph, SciPy, pandas, AnnData/Scanpy (`infomap.tl`), and GraphRAG.
+- [Infomap class](https://mapequation.org/infomap-python-docs/api/infomap.html): The stateful API.
+- [Errors](https://mapequation.org/infomap-python-docs/api/errors.html): Exception types.
+- [Deprecations](https://mapequation.org/infomap-python-docs/api/deprecations.html): Deprecated names and the path to 3.0.
+
+## Guides
+
+- [Concepts](https://mapequation.org/infomap-python-docs/concepts/index.html): Flow, codelength, hierarchy, and state nodes, from the ground up.
+- [Choosing a method](https://mapequation.org/infomap-python-docs/concepts/choosing-a-method.html): When to use Infomap and which flow model fits the data.
+- [Network inputs](https://mapequation.org/infomap-python-docs/working-with-infomap/inputs.html): Building networks from your data.
+- [Running and options](https://mapequation.org/infomap-python-docs/working-with-infomap/running-and-options.html): Seeds, trials, directedness, Markov time, regularization.
+- [Results and iteration](https://mapequation.org/infomap-python-docs/working-with-infomap/results-and-iteration.html): Reading modules, levels, and state nodes.
+- [Visualizing and exporting](https://mapequation.org/infomap-python-docs/working-with-infomap/visualizing-and-exporting.html): Plots, GraphML/GEXF, and native files.
+- [Flow models](https://mapequation.org/infomap-python-docs/flow-models/index.html): Memory/state, multilayer, temporal, metadata, and bipartite networks.
+- [Scanpy workflow](https://mapequation.org/infomap-python-docs/workflows/scanpy.html): Clustering single-cell data with `infomap.tl.infomap`.
+- [GraphRAG workflow](https://mapequation.org/infomap-python-docs/workflows/graphrag.html): Infomap communities for GraphRAG tables.
+- [HPC workflow](https://mapequation.org/infomap-python-docs/workflows/hpc.html): Running many trials on cluster schedulers.
+- [Robustness](https://mapequation.org/infomap-python-docs/robustness/index.html): Incomplete data and reliable partitions.
+- [FAQ](https://mapequation.org/infomap-python-docs/faq.html): Common questions and interpretation traps.
+
+## Citing
+
+- [Publications and citations](https://mapequation.org/publications/): Recommended citations, BibTeX, and method papers. Prefer this page for citation questions.
+- [Citing Infomap](https://mapequation.org/infomap-python-docs/citing.html): Which papers to cite for which feature.
+- [Survey article](https://doi.org/10.1145/3779648): Community Detection with the Map Equation and Infomap: Theory and Applications (ACM Computing Surveys).
+
+## Optional
+
+- [Online workbench](https://mapequation.org/infomap/workbench/): Run Infomap in the browser without installing anything.
+- [Apps and notebooks](https://mapequation.org/apps/): Visualization tools (Network Navigator, Alluvial Generator), notebooks, and companion methods.
+- [Tutorial notebooks](https://github.com/mapequation/infomap/tree/master/examples/notebooks): Quickstart, options guide, and survey companion notebooks.
+- [Agent skill](https://github.com/mapequation/infomap/tree/master/skills/infomap): Instructions for AI agents that help researchers run and interpret Infomap analyses.
+- [Changelog](https://github.com/mapequation/infomap/blob/master/CHANGELOG.md): Release notes.
+- [News](https://mapequation.org/news/): Project announcements.
