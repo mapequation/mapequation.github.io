@@ -110,11 +110,11 @@ const Home: NextPage = () => {
           </NextLink>
         </SimpleGrid>
 
-        <PortalSection title="API documentation" eyebrow="Docs">
+        <PortalSection title="Documentation" eyebrow="Docs">
           <Text color="gray.700" fontSize="sm" mb={4} maxW="44rem">
-            Looking for the Python API docs? Old Python documentation bookmarks
-            may land on this Infomap overview. Use the API references below for
-            Python and R workflows.
+            The Python documentation is the place to learn Infomap: a quick
+            start, the ideas behind the map equation, guides for NetworkX,
+            igraph, and Scanpy, and the API reference.
           </Text>
           <ApiDocumentationLinks
             siteArea="infomap"
@@ -181,7 +181,7 @@ const Home: NextPage = () => {
           </SimpleGrid>
         </PortalSection>
 
-        <PortalSection title="Documentation" eyebrow="Learn">
+        <PortalSection title="Formats and method" eyebrow="Learn">
           <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
             <PillarCard
               href="/infomap/formats"

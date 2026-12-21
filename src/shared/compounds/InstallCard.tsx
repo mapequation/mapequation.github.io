@@ -1,7 +1,11 @@
 import { chakra, Flex, Text } from "@chakra-ui/react";
 import { trackEvent, type AnalyticsProps } from "../analytics";
 import { TabbedCodeBlock } from "../components/CodeBlock";
-import { INFOMAP_PYTHON_DOCS_URL, INFOMAP_R_DOCS_URL } from "../docsUrls";
+import {
+  INFOMAP_PYTHON_DOCS_URL,
+  INFOMAP_PYTHON_QUICKSTART_URL,
+  INFOMAP_R_DOCS_URL,
+} from "../docsUrls";
 
 type InstallOption = {
   id: string;
@@ -25,7 +29,11 @@ const installOptions: InstallOption[] = [
     package: "python",
     links: [
       {
-        label: "Python API docs",
+        label: "Python quick start",
+        href: INFOMAP_PYTHON_QUICKSTART_URL,
+      },
+      {
+        label: "Python documentation",
         href: INFOMAP_PYTHON_DOCS_URL,
       },
     ],

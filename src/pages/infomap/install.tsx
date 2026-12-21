@@ -24,6 +24,7 @@ import { Tag } from "../../shared/components/Tag";
 import { ApiDocumentationLinks } from "../../shared/compounds/ApiDocumentationLinks";
 import {
   INFOMAP_PYTHON_DOCS_URL,
+  INFOMAP_PYTHON_QUICKSTART_URL,
   INFOMAP_R_DOCS_URL,
 } from "../../shared/docsUrls";
 import {
@@ -65,7 +66,8 @@ const installMethods: InstallMethod[] = [
     ],
     links: [
       ["PyPI", "//pypi.org/project/infomap/"],
-      ["Python API reference", INFOMAP_PYTHON_DOCS_URL],
+      ["Python quick start", INFOMAP_PYTHON_QUICKSTART_URL],
+      ["Python documentation", INFOMAP_PYTHON_DOCS_URL],
     ],
     language: "shell",
   },
@@ -503,7 +505,7 @@ const InstallPage: NextPage = () => {
               )}
             </Flex>
 
-            <DocsCard title="API documentation" mb={8}>
+            <DocsCard title="Package documentation" mb={8}>
               <Text color="fg.muted" fontSize="sm" mb={4}>
                 Use these references once Infomap is installed in Python or R.
               </Text>

@@ -11,9 +11,9 @@ type ApiDocumentationLinksProps = {
 const docsLinks = [
   {
     description:
-      "Installation, quick start, tutorial notebooks, usage patterns, and full API reference.",
+      "Quick start, concepts, guides for NetworkX, igraph, and Scanpy, and the full API reference.",
     href: INFOMAP_PYTHON_DOCS_URL,
-    label: "Python API",
+    label: "Python documentation",
   },
   {
     description:

@@ -78,7 +78,7 @@ CLI shape: `infomap network_file out_directory [options]`. Input is a whitespace
 ## Guides
 
 - [Concepts](https://mapequation.org/infomap-python-docs/concepts/index.html): Flow, codelength, hierarchy, and state nodes, from the ground up.
-- [Choosing a method](https://mapequation.org/infomap-python-docs/concepts/choosing-a-method.html): When to use Infomap and which flow model fits the data.
+- [Choosing a method](https://mapequation.org/infomap-python-docs/concepts/choosing-a-method.html): How Infomap compares with Louvain and Leiden, and where the two objectives differ.
 - [Network inputs](https://mapequation.org/infomap-python-docs/working-with-infomap/inputs.html): Building networks from your data.
 - [Running and options](https://mapequation.org/infomap-python-docs/working-with-infomap/running-and-options.html): Seeds, trials, directedness, Markov time, regularization.
 - [Results and iteration](https://mapequation.org/infomap-python-docs/working-with-infomap/results-and-iteration.html): Reading modules, levels, and state nodes.

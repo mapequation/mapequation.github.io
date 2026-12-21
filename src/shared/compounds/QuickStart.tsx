@@ -1,7 +1,9 @@
-import { Box, Link } from "@chakra-ui/react";
+import { Box, Flex, Link } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { trackEvent } from "../analytics";
 import { TabbedCodeBlock } from "../components/CodeBlock";
+import { PythonDocsLink } from "../components/PythonDocsLink";
+import { INFOMAP_PYTHON_DOCS_URL, INFOMAP_R_DOCS_URL } from "../docsUrls";
 
 const PYTHON_SNIPPET = `import infomap
 
@@ -69,21 +71,44 @@ export function QuickStart() {
           example: file.value ?? file.language,
         })}
         meta={{ wordWrap: false }}
+        renderFooter={(file) => (
+          <Flex gap={5} flexWrap="wrap" mt={2}>
+            {file.value === "r" ? (
+              <PythonDocsLink
+                href={INFOMAP_R_DOCS_URL}
+                siteArea="home"
+                contentId="homepage-quickstart-r-docs"
+                fontSize="sm"
+              >
+                R package documentation
+              </PythonDocsLink>
+            ) : (
+              <PythonDocsLink
+                href={INFOMAP_PYTHON_DOCS_URL}
+                siteArea="home"
+                contentId="homepage-quickstart-python-docs"
+                fontSize="sm"
+              >
+                Python documentation
+              </PythonDocsLink>
+            )}
+            <Link asChild fontSize="sm">
+              <NextLink
+                href="/infomap/install"
+                onClick={() =>
+                  trackEvent("cta_clicked", {
+                    site_area: "home",
+                    cta_type: "install",
+                    content_id: "homepage-install-options",
+                  })
+                }
+              >
+                More install options →
+              </NextLink>
+            </Link>
+          </Flex>
+        )}
       />
-      <Link asChild fontSize="sm" mt={2}>
-        <NextLink
-          href="/infomap/install"
-          onClick={() =>
-            trackEvent("cta_clicked", {
-              site_area: "home",
-              cta_type: "install",
-              content_id: "homepage-install-options",
-            })
-          }
-        >
-          More install options →
-        </NextLink>
-      </Link>
     </Box>
   );
 }

@@ -30,7 +30,9 @@ import {
 import traceDemoManifest from "../../../public/trace-demo/manifest.json";
 import { DocsCard } from "../../shared/components/DocsCard";
 import { DocsRail, type DocsRailItem } from "../../shared/components/DocsRail";
+import { PythonDocsLink } from "../../shared/components/PythonDocsLink";
 import { SeoHead } from "../../shared/components/SeoHead";
+import { INFOMAP_PYTHON_CONCEPTS_URL } from "../../shared/docsUrls";
 
 const FlowDemo = dynamic(() => import("../../shared/compounds/FlowDemo"), {
   ssr: false,
@@ -878,6 +880,13 @@ const HowItWorksPage: NextPage = () => {
 
               <DocsCard id="ReadNext" title="Read next" mb={12}>
                 <Flex gap={4} flexWrap="wrap">
+                  <PythonDocsLink
+                    href={INFOMAP_PYTHON_CONCEPTS_URL}
+                    siteArea="infomap"
+                    contentId="how-it-works-python-concepts"
+                  >
+                    The concepts, with runnable Python examples
+                  </PythonDocsLink>
                   <CkLink asChild fontWeight={600}>
                     <NextLink href="/publications#how-to-cite">
                       How to cite Infomap <LuArrowRight />
