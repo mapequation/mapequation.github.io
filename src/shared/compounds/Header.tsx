@@ -271,8 +271,8 @@ const InfomapMega = ({ active, href }: { active: boolean; href: string }) => (
             />
             <MegaLink
               href={INFOMAP_PYTHON_DOCS_URL}
-              label="Python API"
-              desc="Python package reference"
+              label="Python documentation"
+              desc="Guide, workflows, and API reference"
               external
               analytics={{ cta_type: "docs", content_id: "mega-python-api" }}
             />

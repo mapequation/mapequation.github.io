@@ -125,7 +125,7 @@ export default function Footer() {
                 external
                 eventId="footer-python-docs"
               >
-                Python API docs ↗
+                Python documentation ↗
               </FootLink>
               <FootLink
                 href={INFOMAP_R_DOCS_URL}

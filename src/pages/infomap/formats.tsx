@@ -21,9 +21,11 @@ import * as outputExamples from "../../data/output";
 import { CodeBlock, TabbedCodeBlock } from "../../shared/components/CodeBlock";
 import { DocsCard } from "../../shared/components/DocsCard";
 import { DocsRail, type DocsRailItem } from "../../shared/components/DocsRail";
+import { PythonDocsLink } from "../../shared/components/PythonDocsLink";
 import { SectionHeading } from "../../shared/components/SectionHeading";
 import { SeoHead } from "../../shared/components/SeoHead";
 import { Tag } from "../../shared/components/Tag";
+import { INFOMAP_PYTHON_INPUTS_URL } from "../../shared/docsUrls";
 import { infomapVersionLabel } from "../../shared/infomapVersion";
 
 const formats = [
@@ -675,6 +677,13 @@ const FormatsPage: NextPage = () => {
                     How Infomap works <LuArrowRight />
                   </NextLink>
                 </CkLink>
+                <PythonDocsLink
+                  href={INFOMAP_PYTHON_INPUTS_URL}
+                  siteArea="infomap"
+                  contentId="formats-python-inputs"
+                >
+                  Building a network in Python
+                </PythonDocsLink>
               </Flex>
             </DocsCard>
           </Box>
